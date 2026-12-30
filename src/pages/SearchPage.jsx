@@ -5,6 +5,25 @@ import RestingPage from '../components/RestingPage.jsx'
 
 const KIND_LABELS = { customer: 'Customer', ticket: 'Ticket' }
 
+// The fields the backend search looks in. Keep this in step with the search query.
+const SEARCHED_FIELDS = [
+  { kind: 'Customers', fields: 'Name' },
+  { kind: 'Tickets', fields: 'Title' },
+]
+
+// Wraps every part of the text that matches the query in a highlighted mark.
+function highlight(text, query) {
+  const start = text.toLowerCase().indexOf(query.toLowerCase())
+  if (!query || start < 0) return text
+  return (
+    <>
+      {text.slice(0, start)}
+      <mark>{text.slice(start, start + query.length)}</mark>
+      {text.slice(start + query.length)}
+    </>
+  )
+}
+
 export default function SearchPage() {
   const [text, setText] = useState('')
   const [searchedFor, setSearchedFor] = useState('')
@@ -17,7 +36,7 @@ export default function SearchPage() {
     if (!query) return
     setSearchedFor(query)
     setStatus('loading')
-    apiGet(`/api/support/search?q=${encodeURIComponent(query)}`)
+    apiGet(`/api/search?q=${encodeURIComponent(query)}`)
       .then((hits) => {
         setResults(hits)
         setStatus('done')
@@ -33,14 +52,14 @@ export default function SearchPage() {
     <main className="page">
       <header className="page-header">
         <h1>Support Compass</h1>
-        <p className="muted">Type a product name, a customer or a word from a ticket.</p>
+        <p className="muted">Type a customer name or a word from a ticket title.</p>
       </header>
 
       <form className="search-form" onSubmit={handleSubmit}>
         <input
           className="search-input"
           type="search"
-          placeholder="For example: Content Hub"
+          placeholder="For example: Northwind"
           value={text}
           onChange={(event) => setText(event.target.value)}
           aria-label="Search customers and tickets"
@@ -63,14 +82,27 @@ export default function SearchPage() {
               <Link className="result-row" to={`/${hit.kind}/${hit.id}`}>
                 <span className={`badge badge-${hit.kind}`}>{KIND_LABELS[hit.kind]}</span>
                 <span className="result-text">
-                  <span className="result-title">{hit.title}</span>
-                  <span className="muted">{hit.subtitle}</span>
+                  <span className="result-title">{highlight(hit.title, searchedFor)}</span>
+                  <span className="muted">
+                    {hit.matchField}: found here · {hit.subtitle}
+                  </span>
                 </span>
               </Link>
             </li>
           ))}
         </ul>
       )}
+
+      <section className="searched-fields">
+        <h2>Searched fields</h2>
+        <ul>
+          {SEARCHED_FIELDS.map((row) => (
+            <li key={row.kind}>
+              <strong>{row.kind}:</strong> {row.fields}
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   )
 }

@@ -123,6 +123,30 @@ body {
   color: var(--warn);
 }
 
+.result-text mark {
+  background: #fde68a;
+  color: inherit;
+  border-radius: 3px;
+}
+
+.searched-fields {
+  margin-top: 32px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.searched-fields h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.searched-fields ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
 .back-link {
   color: var(--accent);
   text-decoration: none;

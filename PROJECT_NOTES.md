@@ -9,7 +9,7 @@ A Tier 3 support team at an enterprise content management vendor uses it during 
 - **Ticket** (`#/ticket/:id`): the ticket's details (status, priority, customer name, escalated to, summary).
 
 ## API endpoints (backend)
-- `GET /api/support/search?q=` – one search over customers (name, product, region) and tickets (title, product, summary). Returns up to 50 hits: `kind`, `id`, `title`, `subtitle`.
+- `GET /api/search?q=` – one query over customers (name) and tickets (title). Returns up to 50 hits: `kind`, `id`, `title`, `subtitle`, `matchField` ("Name" or "Title").
 - `GET /api/support/customers/{id}` – one customer.
 - `GET /api/support/tickets/{id}` – one ticket.
 
@@ -22,7 +22,9 @@ A Tier 3 support team at an enterprise content management vendor uses it during 
 - Search runs when the user presses Search (no search on every keystroke).
 - Sample content is display data only.
 
+## Skill path progress
+- Step 1 (one query, two tables, one result list): first version built. Open question for the user: should the search also look at account notes and ticket descriptions, or only names and titles (current).
+
 ## Not built yet (planned skill steps)
-- Step 1: one query over two tables, one result list (the search above is the first version of it).
 - Step 2: following links between a customer and its tickets.
 - Step 3: ordering the mixed list.
