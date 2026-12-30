@@ -1,0 +1,9 @@
+{
+  "name": "Support Compass",
+  "brief": "Support Compass helps Tier 3 support engineers during an incident. They type one word, such as a product name, and see the customers and escalation tickets that match in one list. Opening a result shows the customer or ticket.",
+  "pages": [
+    {"name": "Search", "path": "/"},
+    {"name": "Customer", "path": "/#/customer/1"},
+    {"name": "Ticket", "path": "/#/ticket/1"}
+  ]
+}

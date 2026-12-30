@@ -1,0 +1,170 @@
+:root {
+  --ink: #1f2933;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --surface: #ffffff;
+  --page: #f5f7fb;
+  --accent: #1e3a5f;
+  --accent-soft: #dbe7f5;
+  --warn: #9a3412;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  box-sizing: border-box;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+  margin: 4px 0;
+}
+
+.notice {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.button {
+  padding: 12px 18px;
+  font-size: 16px;
+  color: #ffffff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.result-row:hover {
+  border-color: var(--accent);
+}
+
+.result-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.result-title {
+  font-weight: 600;
+}
+
+.badge {
+  flex-shrink: 0;
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin: 0;
+}
+
+.badge-ticket {
+  background: #fde8d7;
+  color: var(--warn);
+}
+
+.back-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.record {
+  margin-top: 20px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.record h1 {
+  margin: 8px 0 16px;
+  font-size: 24px;
+}
+
+.field-list {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.field dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.field dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.resting {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 18px;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
